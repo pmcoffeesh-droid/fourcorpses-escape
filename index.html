@@ -1,151 +1,103 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090506">
-<title>四絞屍 · 네 구의 시신</title>
-<style>
-:root{color-scheme:dark;--bg:#080506;--panel:#140a0c;--line:#482027;--red:#b51220;--hot:#ef2938;--txt:#e7dddd;--muted:#9b8588}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#35090f 0,#080506 58%);color:var(--txt);font-family:"Noto Serif KR","Nanum Myeongjo",serif}
-.wrap{width:min(760px,100%);margin:auto;padding:20px 14px 42px}
-h1{text-align:center;margin:8px 0 0;font-size:clamp(38px,10vw,54px);letter-spacing:.24em;color:var(--hot);text-shadow:0 0 18px #920d19;animation:titleFlicker 5.8s infinite}
-.sub{text-align:center;color:var(--muted);letter-spacing:.55em;font-size:13px;margin:6px 0 24px}
-@keyframes titleFlicker{0%,18%,20%,22%,54%,56%,100%{opacity:1;text-shadow:0 0 18px #920d19,0 0 34px #5b0710}19%,55%{opacity:.38;text-shadow:none}21%{opacity:.82;text-shadow:0 0 8px #920d19}}
-.card{background:rgba(20,10,12,.94);border:1px solid var(--line);border-radius:7px;padding:16px;margin:0 0 14px;box-shadow:0 10px 35px #0005}
-label{display:block;color:var(--muted);font-size:13px;margin:0 0 7px}
-input,select,button{font:inherit;color:var(--txt);background:#0b0708;border:1px solid var(--line);border-radius:5px;padding:11px 12px;min-height:43px}
-input:focus,select:focus{outline:1px solid var(--hot);border-color:var(--hot)}
-button{cursor:pointer;background:#210c11}
-button:hover{border-color:var(--hot);background:#321017}
-button.primary{background:var(--red);border-color:var(--hot);color:white}
-button:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
-.grow{flex:1;min-width:140px}
-.tabs{display:flex;gap:7px;margin-bottom:14px}
-.tabs button{flex:1}
-.tabs .on{background:var(--red);border-color:var(--hot)}
-.hide{display:none!important}
-.err{color:#ff6672;min-height:20px;font-size:13px;margin-top:10px}
-.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin:0 2px 9px}
-.top button{min-height:34px;padding:5px 10px;font-size:12px}
-#timer{font:clamp(66px,20vw,126px)/1.1 "Courier New",monospace;text-align:center;color:var(--hot);text-shadow:0 0 22px #a20d1a;letter-spacing:.035em;font-variant-numeric:tabular-nums}
-#timer.low{animation:pulse 1s infinite}
-@keyframes pulse{50%{opacity:.42}}
-.status{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.1em;margin-top:7px;overflow-wrap:anywhere}
-#log{height:min(44vh,370px);min-height:190px;overflow:auto;border:1px solid var(--line);border-radius:5px;padding:10px;background:#090607;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:86%;padding:8px 11px;border-radius:6px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg small{display:block;color:#b99da1;font-size:11px;margin-bottom:3px}
-.msg.mine{align-self:flex-end;background:#410f17;border:1px solid #74202c}
-.msg.theirs{align-self:flex-start;background:#21191b;border:1px solid #39292d}
-.send{display:flex;gap:8px;margin-top:10px}
-.send input{flex:1;min-width:0}
-.note{color:var(--muted);font-size:11px;line-height:1.5;margin-top:10px}
-.admin-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.admin-tools button{width:100%}
-@media(max-width:440px){.admin-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:13px}}
-</style>
-</head>
-<body>
-<main class="wrap">
+\<!doctype html>
 
-<h1>四絞屍</h1>
-<div class="sub">네 구의 시신</div>
+\<html lang="ko"> \<head> \<meta charset="utf-8"> \<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"> \<meta name="theme-color" content="#090506"> \<title>四絞屍 · 네 구의 시신\</title> \<style> \:root{color-scheme\:dark;--bg:#080506;--panel:#140a0c;--line:#482027;--red:#b51220;--hot:#ef2938;--txt:#e7dddd;--muted:#9b8588} \*{box-sizing\:border-box} body{margin:0;min-height:100vh;background\:radial-gradient(ellipse at 50% 0,#35090f 0,#080506 58%);color\:var(--txt);font-family:"Noto Serif KR","Nanum Myeongjo",serif} .wrap{width\:min(760px,100%);margin\:auto;padding:20px 14px 42px} h1{text-align\:center;margin:8px 0 0;font-size\:clamp(38px,10vw,54px);letter-spacing:.24em;color\:var(--hot);text-shadow:0 0 18px #920d19;animation\:titleFlicker 5.8s infinite} .sub{text-align\:center;color\:var(--muted);letter-spacing:.55em;font-size:13px;margin:6px 0 24px} @keyframes titleFlicker{0%,18%,20%,22%,54%,56%,100%{opacity:1;text-shadow:0 0 18px #920d19,0 0 34px #5b0710}19%,55%{opacity:.38;text-shadow\:none}21%{opacity:.82;text-shadow:0 0 8px #920d19}} .card{background\:rgba(20,10,12,.94);border:1px solid var(--line);border-radius:7px;padding:16px;margin:0 0 14px;box-shadow:0 10px 35px #0005} label{display\:block;color\:var(--muted);font-size:13px;margin:0 0 7px} input,select,button{font\:inherit;color\:var(--txt);background:#0b0708;border:1px solid var(--line);border-radius:5px;padding:11px 12px;min-height:43px} input\:focus,select\:focus{outline:1px solid var(--hot);border-color\:var(--hot)} button{cursor\:pointer;background:#210c11} button\:hover{border-color\:var(--hot);background:#321017} button.primary{background\:var(--red);border-color\:var(--hot);color\:white} button\:disabled{opacity:.45;cursor\:not-allowed} .row{display\:flex;gap:8px;align-items\:end;flex-wrap\:wrap} .grow{flex:1;min-width:140px} .tabs{display\:flex;gap:7px;margin-bottom:14px} .tabs button{flex:1} .tabs .on{background\:var(--red);border-color\:var(--hot)} .hide{display\:none!important} .err{color:#ff6672;min-height:20px;font-size:13px;margin-top:10px} .top{display\:flex;justify-content\:space-between;align-items\:center;color\:var(--muted);font-size:13px;margin:0 2px 9px} .top button{min-height:34px;padding:5px 10px;font-size:12px} #timer{font\:clamp(66px,20vw,126px)/1.1 "Courier New",monospace;text-align\:center;color\:var(--hot);text-shadow:0 0 22px #a20d1a;letter-spacing:.035em;font-variant-numeric\:tabular-nums} #timer.low{animation\:pulse 1s infinite} @keyframes pulse{50%{opacity:.42}} .status{text-align\:center;color\:var(--muted);font-size:12px;letter-spacing:.1em;margin-top:7px;overflow-wrap\:anywhere} #log{height\:min(44vh,370px);min-height:190px;overflow\:auto;border:1px solid var(--line);border-radius:5px;padding:10px;background:#090607;display\:flex;flex-direction\:column;gap:8px} .msg{max-width:86%;padding:8px 11px;border-radius:6px;font-size:14px;line-height:1.5;white-space\:pre-wrap;overflow-wrap\:anywhere} .msg small{display\:block;color:#b99da1;font-size:11px;margin-bottom:3px} .msg.mine{align-self\:flex-end;background:#410f17;border:1px solid #74202c} .msg.theirs{align-self\:flex-start;background:#21191b;border:1px solid #39292d} .send{display\:flex;gap:8px;margin-top:10px} .send input{flex:1;min-width:0} .note{color\:var(--muted);font-size:11px;line-height:1.5;margin-top:10px} .admin-tools{display\:grid;grid-template-columns\:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px} .admin-tools button{width:100%} @media(max-width:440px){.admin-tools{grid-template-columns\:repeat(2,minmax(0,1fr))}.card{padding:13px}} \</style> \</head> \<body> \<main class="wrap">
 
-<section id="login" class="card">
- <div class="tabs">
-  <button id="tabTeam" class="on" type="button">체험자</button>
-  <button id="tabAdmin" type="button">관리자</button>
- </div>
+\<h1>四絞屍\</h1> \<div class="sub">네 구의 시신\</div>
 
- <div id="teamPanel">
-  <label for="teamName">팀 이름</label>
-  <input id="teamName" maxlength="24" placeholder="예) 1조" style="width:100%">
- </div>
+\<section id="login" class="card">
+&#x20;\<div class="tabs">
+&#x20; \<button id="tabTeam" class="on" type="button">체험자\</button>
+&#x20; \<button id="tabAdmin" type="button">관리자\</button>
+&#x20;\</div>
 
- <div id="adminPanel" class="hide">
-  <label for="adminPw">관리자 비밀번호</label>
-  <input id="adminPw" type="password" autocomplete="current-password" placeholder="관리자 비밀번호" style="width:100%">
- </div>
+&#x20;\<div id="teamPanel">
+&#x20; \<label for="teamName">팀 이름\</label>
+&#x20; \<input id="teamName" maxlength="24" placeholder="예) 1조" style="width:100%">
+&#x20;\</div>
 
- <div class="row" style="margin-top:12px">
-  <button id="loginBtn" class="primary grow">입장</button>
- </div>
- <div id="loginError" class="err"></div>
- <p class="note">관리자 계정은 운영자가 Firebase 콘솔에서 미리 생성해야 합니다.</p>
-</section>
+&#x20;\<div id="adminPanel" class="hide">
+&#x20; \<label for="adminPw">관리자 비밀번호\</label>
+&#x20; \<input id="adminPw" type="password" autocomplete="current-password" placeholder="관리자 비밀번호" style="width:100%">
+&#x20;\</div>
 
-<section id="app" class="hide">
- <div class="top">
-  <span id="identity"></span>
-  <button id="logout">나가기</button>
- </div>
+&#x20;\<div class="row" style="margin-top:12px">
+&#x20; \<button id="loginBtn" class="primary grow">입장\</button>
+&#x20;\</div>
+&#x20;\<div id="loginError" class="err">\</div>
+&#x20;\<p class="note">관리자 계정은 운영자가 Firebase 콘솔에서 미리 생성해야 합니다.\</p>
+\</section>
 
- <div class="card">
-  <div id="timer">--:--</div>
-  <div id="status" class="status">서버 연결 중</div>
- </div>
+\<section id="app" class="hide">
+&#x20;\<div class="top">
+&#x20; \<span id="identity">\</span>
+&#x20; \<button id="logout">나가기\</button>
+&#x20;\</div>
 
- <section id="adminPanelControls" class="card hide">
-  <label>타이머 설정 · 분 / 초</label>
-  <div class="row">
-   <input id="minutes" type="number" min="0" max="999" value="60" aria-label="분" style="width:100px">
-   <span>분</span>
-   <input id="seconds" type="number" min="0" max="59" value="0" aria-label="초" style="width:85px">
-   <span>초</span>
-   <button id="applyTime">시간 적용</button>
-  </div>
+&#x20;\<div class="card">
+&#x20; \<div id="timer">--:--\</div>
+&#x20; \<div id="status" class="status">서버 연결 중\</div>
+&#x20;\</div>
 
-  <div class="admin-tools">
-   <button id="startTimer" class="primary">시작 / 재개</button>
-   <button id="pauseTimer">일시정지</button>
-   <button id="minusMinute">−1분</button>
-   <button id="plusMinute">+1분</button>
-   <button id="minusTen">−10초</button>
-   <button id="plusTen">+10초</button>
-  </div>
- </section>
+&#x20;\<section id="adminPanelControls" class="card hide">
+&#x20; \<label>타이머 설정 · 분 / 초\</label>
+&#x20; \<div class="row">
+&#x20;  \<input id="minutes" type="number" min="0" max="999" value="60" aria-label="분" style="width:100px">
+&#x20;  \<span>분\</span>
+&#x20;  \<input id="seconds" type="number" min="0" max="59" value="0" aria-label="초" style="width:85px">
+&#x20;  \<span>초\</span>
+&#x20;  \<button id="applyTime">시간 적용\</button>
+&#x20; \</div>
 
- <section class="card">
-  <div class="row" style="justify-content:space-between;margin-bottom:9px">
-   <strong style="font-size:14px">통신 기록</strong>
-   <select id="targetTeam" class="hide" aria-label="메시지 보낼 팀"></select>
-  </div>
+&#x20; \<div class="admin-tools">
+&#x20;  \<button id="startTimer" class="primary">시작 / 재개\</button>
+&#x20;  \<button id="pauseTimer">일시정지\</button>
+&#x20;  \<button id="minusMinute">−1분\</button>
+&#x20;  \<button id="plusMinute">+1분\</button>
+&#x20;  \<button id="minusTen">−10초\</button>
+&#x20;  \<button id="plusTen">+10초\</button>
+&#x20; \</div>
+&#x20;\</section>
 
-  <div id="log" aria-live="polite"></div>
+&#x20;\<section class="card">
+&#x20; \<div class="row" style="justify-content\:space-between;margin-bottom:9px">
+&#x20;  \<strong style="font-size:14px">통신 기록\</strong>
+&#x20;  \<select id="targetTeam" class="hide" aria-label="메시지 보낼 팀">\</select>
+&#x20; \</div>
 
-  <div class="send">
-   <input id="message" maxlength="500" placeholder="메시지 입력" autocomplete="off">
-   <button id="sendBtn" class="primary">전송</button>
-  </div>
+&#x20; \<div id="log" aria-live="polite">\</div>
 
-  <div class="note">관리자 메시지는 선택한 팀에만 전달됩니다. 체험자는 본인 팀 대화만 표시됩니다.</div>
- </section>
-</section>
+&#x20; \<div class="send">
+&#x20;  \<input id="message" maxlength="500" placeholder="메시지 입력" autocomplete="off">
+&#x20;  \<button id="sendBtn" class="primary">전송\</button>
+&#x20; \</div>
 
-</main>
+&#x20; \<div class="note">관리자 메시지는 선택한 팀에만 전달됩니다. 체험자는 본인 팀 대화만 표시됩니다.\</div>
+&#x20;\</section>
+\</section>
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+\</main>
 
-<script>
+\<script src="[https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js](https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js)">\</script>
+
+\<script src="[https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js](https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js)">\</script>
+
+\<script src="[https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js](https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js)">\</script>
+
+\<script>
 (() => {
 'use strict';
 
 const firebaseConfig = {
- apiKey: "AIzaSyBsv6e5hWzmRTBtSBzlxVUCMHAT9p5OJXA",
- authDomain: "project4444-6f810.firebaseapp.com",
- projectId: "project4444-6f810",
- storageBucket: "project4444-6f810.firebasestorage.app",
- messagingSenderId: "319553936799",
- appId: "1:319553936799:web:d9522d3adcda9c80df31aa",
- measurementId: "G-DMDXZLH0S4"
+&#x20;apiKey: "AIzaSyBsv6e5hWzmRTBtSBzlxVUCMHAT9p5OJXA",
+&#x20;authDomain: "project4444-6f810.firebaseapp.com",
+&#x20;projectId: "project4444-6f810",
+&#x20;storageBucket: "project4444-6f810.firebasestorage.app",
+&#x20;messagingSenderId: "319553936799",
+&#x20;appId: "1:319553936799\:web\:d9522d3adcda9c80df31aa",
+&#x20;measurementId: "G-DMDXZLH0S4"
 };
 
-// 관리자 계정 이메일
-const ADMIN_EMAIL = "admin@fourcorpses.com";
+const ADMIN_EMAIL = "admin\@fourcorpses.com";
 
 const $ = id => document.getElementById(id);
 
@@ -162,373 +114,350 @@ let messages = [];
 let knownTeams = [];
 
 function error(el,message){
- $(el).textContent = message || "";
+&#x20;$(el).textContent = message || "";
 }
 
 function setStatus(message){
- $("status").textContent = message;
+&#x20;$("status").textContent = message;
 }
 
 function remaining(){
- return game.mode === "running"
-  ? Math.max(0,Number(game.endAt||0)-Date.now())
-  : Math.max(0,Number(game.remainingMs||0));
+&#x20;return game.mode === "running"
+&#x20; ? Math.max(0,Number(game.endAt||0)-Date.now())
+&#x20; : Math.max(0,Number(game.remainingMs||0));
 }
 
 function format(ms){
- const total = Math.ceil(ms/1000);
- const h = Math.floor(total/3600);
- const m = Math.floor(total%3600/60);
- const s = total%60;
- const pad = n => String(n).padStart(2,"0");
- return h ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+&#x20;const total = Math.ceil(ms/1000);
+&#x20;const h = Math.floor(total/3600);
+&#x20;const m = Math.floor(total%3600/60);
+&#x20;const s = total%60;
+&#x20;const pad = n => String(n).padStart(2,"0");
+&#x20;return h ? \`${h}:${pad(m)}:${pad(s)}\` : \`${pad(m)}:${pad(s)}\`;
 }
 
 function renderTimer(){
- if(!role)return;
- const ms = remaining();
- $("timer").textContent = format(ms);
- $("timer").className = game.mode==="running" && ms<=300000 ? "low" : "";
+&#x20;if(!role)return;
+&#x20;const ms = remaining();
+&#x20;$("timer").textContent = format(ms);
+&#x20;$("timer").className = game.mode==="running" && ms<=300000 ? "low" : "";
 }
 
 function stopListeners(){
- [unGame,unRooms,unMessages].forEach(fn=>{
-  if(fn)fn();
- });
- unGame=unRooms=unMessages=null;
+&#x20;[unGame,unRooms,unMessages].forEach(fn=>{
+&#x20; if(fn)fn();
+&#x20;});
+&#x20;unGame=unRooms=unMessages=null;
 
- if(ticker)clearInterval(ticker);
- ticker=null;
+&#x20;if(ticker)clearInterval(ticker);
+&#x20;ticker=null;
 }
 
 function showApp(){
- $("login").classList.add("hide");
- $("app").classList.remove("hide");
+&#x20;$("login").classList.add("hide");
+&#x20;$("app").classList.remove("hide");
 
- $("identity").textContent =
-  role==="admin" ? "관리자" : `체험자 · ${team}`;
+&#x20;$("identity").textContent =
+&#x20; role==="admin" ? "관리자" : \`체험자 · ${team}\`;
 
- $("adminPanelControls").classList.toggle("hide",role!=="admin");
- $("targetTeam").classList.toggle("hide",role!=="admin");
+&#x20;$("adminPanelControls").classList.toggle("hide",role!=="admin");
+&#x20;$("targetTeam").classList.toggle("hide",role!=="admin");
 
- setStatus("실시간 연결 중");
- listen();
+&#x20;setStatus("실시간 연결 중");
+&#x20;listen();
 }
 
 function listen(){
- stopListeners();
+&#x20;stopListeners();
 
- unGame = db.doc("game/state").onSnapshot(s=>{
-  if(s.exists){
-   game=s.data();
-  }else if(role==="admin"){
-   saveGame("paused",3600000);
-  }
+&#x20;unGame = db.doc("game/state").onSnapshot(s=>{
+&#x20; if(s.exists){
+&#x20;  game=s.data();
+&#x20; }else if(role==="admin"){
+&#x20;  saveGame("paused",3600000);
+&#x20; }
 
-  renderTimer();
+&#x20; renderTimer();
 
-  setStatus(
-   game.mode==="running" ? "진행 중" :
-   game.mode==="paused" ? "일시정지" : "대기"
-  );
- },e=>{
-  console.error("타이머 동기화 오류:",e);
-  setStatus("타이머 오류: "+(e.code||e.message));
- });
+&#x20; setStatus(
+&#x20;  game.mode==="running" ? "진행 중" :
+&#x20;  game.mode==="paused" ? "일시정지" : "대기"
+&#x20; );
+&#x20;},e=>{
+&#x20; console.error("타이머 동기화 오류:",e);
+&#x20; setStatus("타이머 오류: "+(e.code||e.message));
+&#x20;});
 
- if(role==="admin"){
-  unRooms = db.collection("rooms").orderBy("createdAt").onSnapshot(s=>{
-   knownTeams=s.docs.map(d=>d.id);
-   renderTargets();
-  },e=>{
-   console.error("팀 목록 오류:",e);
-   setStatus("팀 목록 오류: "+(e.code||e.message));
-  });
+&#x20;if(role==="admin"){
+&#x20; unRooms = db.collection("rooms").orderBy("createdAt").onSnapshot(s=>{
+&#x20;  knownTeams=s.docs.map(d=>d.id);
+&#x20;  renderTargets();
+&#x20;  watchMessages();
+&#x20; },e=>{
+&#x20;  console.error("팀 목록 오류:",e);
+&#x20;  setStatus("팀 목록 오류: "+(e.code||e.message));
+&#x20; });
 
-  watchMessages();
- }else{
-  watchMessages();
- }
+&#x20; watchMessages();
+&#x20;}else{
+&#x20; watchMessages();
+&#x20;}
 
- ticker=setInterval(renderTimer,250);
+&#x20;ticker=setInterval(renderTimer,250);
 }
 
 function renderTargets(){
- const sel=$("targetTeam");
- const old=sel.value;
+&#x20;const sel=$("targetTeam");
+&#x20;const old=sel.value;
 
- sel.innerHTML="";
+&#x20;sel.innerHTML="";
 
- const all=document.createElement("option");
- all.value="all";
- all.textContent="전체 팀";
- sel.appendChild(all);
+&#x20;const all=document.createElement("option");
+&#x20;all.value="all";
+&#x20;all.textContent="전체 팀";
+&#x20;sel.appendChild(all);
 
- knownTeams.forEach(t=>{
-  const o=document.createElement("option");
-  o.value=t;
-  o.textContent=t;
-  sel.appendChild(o);
- });
+&#x20;knownTeams.forEach(t=>{
+&#x20; const o=document.createElement("option");
+&#x20; o.value=t;
+&#x20; o.textContent=t;
+&#x20; sel.appendChild(o);
+&#x20;});
 
- sel.value=knownTeams.includes(old)?old:"all";
+&#x20;sel.value=knownTeams.includes(old)?old:"all";
 }
 
 function watchMessages(){
- if(unMessages){
-  unMessages();
-  unMessages=null;
- }
+&#x20;if(unMessages){
+&#x20; unMessages();
+&#x20; unMessages=null;
+&#x20;}
 
- const teamKey =
-  role==="admin" ? ($("targetTeam").value||"all") : team;
+&#x20;const teamKey =
+&#x20; role==="admin" ? ($("targetTeam").value||"all") : team;
 
- if(role==="admin" && teamKey==="all"){
-  unMessages=db.collectionGroup("messages")
-   .orderBy("createdAt")
-   .limit(300)
-   .onSnapshot(s=>{
-    messages=s.docs.map(d=>({
-     ...d.data(),
-     team:d.ref.parent.parent.id
-    })).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+&#x20;if(role==="admin" && teamKey==="all"){
+&#x20; unMessages=db.collectionGroup("messages")
+&#x20;  .orderBy("createdAt")
+&#x20;  .limit(300)
+&#x20;  .onSnapshot(s=>{
+&#x20;   messages=s.docs.map(d=>({
+&#x20;    ...d.data(),
+&#x20;    team\:d.ref.parent.parent.id
+&#x20;   })).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
 
-    renderMessages();
-   },e=>{
-    console.error("전체 메시지 불러오기 오류:",e);
-    setStatus("메시지 불러오기 오류: "+(e.code||e.message));
-   });
+&#x20;   renderMessages();
+&#x20;  },e=>{
+&#x20;   console.error("전체 메시지 불러오기 오류:",e);
+&#x20;   setStatus("전체 메시지 오류: "+(e.code||e.message));
+&#x20;  });
 
- }else{
-  const room=role==="admin"?teamKey:team;
+&#x20;}else{
+&#x20; const room=role==="admin"?teamKey\:team;
 
-  if(!room){
-   messages=[];
-   renderMessages();
-   return;
-  }
+&#x20; if(!room){
+&#x20;  messages=[];
+&#x20;  renderMessages();
+&#x20;  return;
+&#x20; }
 
-  unMessages=db.collection("rooms").doc(room)
-   .collection("messages")
-   .orderBy("createdAt")
-   .limit(300)
-   .onSnapshot(s=>{
-    messages=s.docs.map(d=>({
-     ...d.data(),
-     team:room
-    }));
-    renderMessages();
-   },e=>{
-    console.error("메시지 불러오기 오류:",e);
-    setStatus("메시지 오류: "+(e.code||e.message));
-   });
- }
+&#x20; unMessages=db.collection("rooms").doc(room)
+&#x20;  .collection("messages")
+&#x20;  .orderBy("createdAt")
+&#x20;  .limit(300)
+&#x20;  .onSnapshot(s=>{
+&#x20;   messages=s.docs.map(d=>({
+&#x20;    ...d.data(),
+&#x20;    team\:room
+&#x20;   }));
+&#x20;   renderMessages();
+&#x20;  },e=>{
+&#x20;   console.error("메시지 불러오기 오류:",e);
+&#x20;   setStatus("메시지 오류: "+(e.code||e.message));
+&#x20;  });
+&#x20;}
 }
 
 function renderMessages(){
- const log=$("log");
- const atEnd=log.scrollHeight-log.scrollTop-log.clientHeight<70;
+&#x20;const log=$("log");
+&#x20;const atEnd=log.scrollHeight-log.scrollTop-log.clientHeight<70;
 
- log.replaceChildren();
+&#x20;log.replaceChildren();
 
- messages.forEach(m=>{
-  const mine=role==="admin"
-   ? m.from==="admin"
-   : m.from==="team";
+&#x20;messages.forEach(m=>{
+&#x20; const mine=role==="admin"
+&#x20;  ? m.from==="admin"
+&#x20;  : m.from==="team";
 
-  const item=document.createElement("div");
-  item.className="msg "+(mine?"mine":"theirs");
+&#x20; const item=document.createElement("div");
+&#x20; item.className="msg "+(mine?"mine":"theirs");
 
-  const meta=document.createElement("small");
-  const date=new Date(m.createdAt||Date.now());
+&#x20; const meta=document.createElement("small");
+&#x20; const date=new Date(m.createdAt||Date.now());
 
-  meta.textContent=
-   (role==="admin"
-    ? `${m.team} · ${m.from==="admin"?"관리자":"체험자"}`
-    : m.from==="admin"?"관리자":"나")
-   +` · ${String(date.getHours()).padStart(2,"0")}:${String(date.getMinutes()).padStart(2,"0")}`;
+&#x20; meta.textContent=
+&#x20;  (role==="admin"
+&#x20;   ? \`${m.team} · ${m.from==="admin"?"관리자":"체험자"}\`
+&#x20;   : m.from==="admin"?"관리자":"나")
+&#x20;  +\` · ${String(date.getHours()).padStart(2,"0")}:${String(date.getMinutes()).padStart(2,"0")}\`;
 
-  const body=document.createElement("div");
-  body.textContent=m.text||"";
+&#x20; const body=document.createElement("div");
+&#x20; body.textContent=m.text||"";
 
-  item.append(meta,body);
-  log.appendChild(item);
- });
+&#x20; item.append(meta,body);
+&#x20; log.appendChild(item);
+&#x20;});
 
- if(atEnd)log.scrollTop=log.scrollHeight;
+&#x20;if(atEnd)log.scrollTop=log.scrollHeight;
 }
 
 async function saveGame(mode,ms){
- const safe=Math.max(0,Math.min(604800000,Number(ms)||0));
+&#x20;const safe=Math.max(0,Math.min(604800000,Number(ms)||0));
 
- const state={
-  mode,
-  remainingMs:safe,
-  endAt:mode==="running"?Date.now()+safe:0,
-  updatedAt:Date.now()
- };
+&#x20;const state={
+&#x20; mode,
+&#x20; remainingMs\:safe,
+&#x20; endAt\:mode==="running"?Date.now()+safe:0,
+&#x20; updatedAt\:Date.now()
+&#x20;};
 
- game=state;
- renderTimer();
+&#x20;game=state;
+&#x20;renderTimer();
 
- try{
-  await db.doc("game/state").set(state);
-  setStatus(mode==="running"?"진행 중":"일시정지");
- }catch(e){
-  console.error("타이머 저장 오류:",e);
-  setStatus("타이머 저장 실패: "+(e.code||e.message));
- }
+&#x20;try{
+&#x20; await db.doc("game/state").set(state);
+&#x20; setStatus(mode==="running"?"진행 중":"일시정지");
+&#x20;}catch(e){
+&#x20; console.error("타이머 저장 오류:",e);
+&#x20; setStatus("타이머 저장 실패: "+(e.code||e.message));
+&#x20;}
 }
 
 async function login(){
- error("loginError","");
+&#x20;error("loginError","");
+&#x20;const isAdmin=!$("adminPanel").classList.contains("hide");
+&#x20;$("loginBtn").disabled=true;
 
- const isAdmin=!$("adminPanel").classList.contains("hide");
- $("loginBtn").disabled=true;
+&#x20;try{
+&#x20; if(isAdmin){
+&#x20;  const pw=$("adminPw").value;
+&#x20;  if(!pw)throw new Error("관리자 비밀번호를 입력해 주세요.");
 
- try{
-  if(isAdmin){
-   const pw=$("adminPw").value;
+&#x20;  await auth.signInWithEmailAndPassword(ADMIN_EMAIL,pw);
 
-   if(!pw){
-    throw new Error("관리자 비밀번호를 입력해 주세요.");
-   }
+&#x20;  role="admin";
+&#x20;  team="";
+&#x20;  $("adminPw").value="";
+&#x20; }else{
+&#x20;  team=$("teamName").value.trim();
 
-   await auth.signInWithEmailAndPassword(ADMIN_EMAIL,pw);
+&#x20;  if(!team)throw new Error("팀 이름을 입력해 주세요.");
+&#x20;  if(team.length>24)throw new Error("팀 이름은 24자 이내로 입력해 주세요.");
+&#x20;  if(/[\\/.#$\\[\\]]/.test(team))throw new Error("팀 이름에 / . # $ [ ] 문자는 사용할 수 없습니다.");
 
-   role="admin";
-   team="";
-   $("adminPw").value="";
+&#x20;  await auth.signInAnonymously();
+&#x20;  role="team";
 
-  }else{
-   team=$("teamName").value.trim();
+&#x20;  await db.collection("rooms").doc(team).set(
+&#x20;   {createdAt\:Date.now()},
+&#x20;   {merge\:true}
+&#x20;  );
 
-   if(!team){
-    throw new Error("팀 이름을 입력해 주세요.");
-   }
+&#x20;  localStorage.setItem("fourcorpses_team",team);
+&#x20; }
 
-   if(team.length>24){
-    throw new Error("팀 이름은 24자 이내로 입력해 주세요.");
-   }
+&#x20; showApp();
 
-   if(/[\/.#$\[\]]/.test(team)){
-    throw new Error("팀 이름에 / . # $ [ ] 문자는 사용할 수 없습니다.");
-   }
+&#x20;}catch(e){
+&#x20; console.error("로그인 오류:",e);
+&#x20; const code=e.code||"";
+&#x20; let msg=e.message||"로그인에 실패했습니다.";
 
-   await auth.signInAnonymously();
-   role="team";
+&#x20; if(code==="auth/wrong-password"||code==="auth/invalid-credential"||code==="auth/user-not-found"){
+&#x20;  msg="관리자 이메일 또는 비밀번호를 확인해 주세요.";
+&#x20; }else if(code==="auth/operation-not-allowed"){
+&#x20;  msg="Firebase에서 익명 로그인 또는 이메일/비밀번호 로그인을 활성화해 주세요.";
+&#x20; }else if(code==="permission-denied"){
+&#x20;  msg="Firestore 보안 규칙을 확인해 주세요.";
+&#x20; }
 
-   await db.collection("rooms").doc(team).set(
-    {createdAt:Date.now()},
-    {merge:true}
-   );
+&#x20; error("loginError",msg);
 
-   localStorage.setItem("fourcorpses_team",team);
-  }
+&#x20; if(auth.currentUser&&!role)await auth.signOut().catch(()=>{});
 
-  showApp();
-
- }catch(e){
-  console.error("로그인 오류:",e);
-
-  const code=e.code||"";
-  let msg=e.message||"로그인에 실패했습니다.";
-
-  if(code==="auth/wrong-password"||
-     code==="auth/invalid-credential"||
-     code==="auth/user-not-found"){
-   msg="관리자 이메일 또는 비밀번호를 확인해 주세요.";
-  }else if(code==="auth/operation-not-allowed"){
-   msg="Firebase에서 익명 로그인 또는 이메일/비밀번호 로그인을 활성화해 주세요.";
-  }else if(code==="permission-denied"){
-   msg="Firestore 보안 규칙을 확인해 주세요.";
-  }
-
-  error("loginError",msg);
-
-  if(auth.currentUser&&!role){
-   await auth.signOut().catch(()=>{});
-  }
-
- }finally{
-  $("loginBtn").disabled=false;
- }
+&#x20;}finally{
+&#x20; $("loginBtn").disabled=false;
+&#x20;}
 }
 
 function logout(){
- stopListeners();
-
- role=null;
- team="";
- messages=[];
-
- auth.signOut().catch(()=>{});
-
- $("app").classList.add("hide");
- $("login").classList.remove("hide");
- $("log").replaceChildren();
-
- setStatus("연결 종료");
+&#x20;stopListeners();
+&#x20;role=null;
+&#x20;team="";
+&#x20;messages=[];
+&#x20;auth.signOut().catch(()=>{});
+&#x20;$("app").classList.add("hide");
+&#x20;$("login").classList.remove("hide");
+&#x20;$("log").replaceChildren();
+&#x20;setStatus("연결 종료");
 }
 
 async function sendMessage(){
- const text=$("message").value.trim();
+&#x20;const text=$("message").value.trim();
+&#x20;if(!text||!role)return;
 
- if(!text||!role)return;
+&#x20;const target=role==="admin"?$("targetTeam").value:"";
+&#x20;let rooms;
 
- const target=role==="admin"?$("targetTeam").value:"";
+&#x20;if(role==="admin"&&target==="all"){
+&#x20; rooms=[...knownTeams];
+&#x20;}else{
+&#x20; rooms=[role==="admin"?target\:team];
+&#x20;}
 
- let rooms;
+&#x20;if(!rooms.length){
+&#x20; setStatus("메시지를 보낼 팀이 없습니다. 먼저 체험자가 입장해야 합니다.");
+&#x20; return;
+&#x20;}
 
- if(role==="admin"&&target==="all"){
-  rooms=[...knownTeams];
- }else{
-  rooms=[role==="admin"?target:team];
- }
+&#x20;$("sendBtn").disabled=true;
 
- if(!rooms.length){
-  setStatus("메시지를 보낼 팀이 없습니다. 먼저 체험자가 입장해야 합니다.");
-  return;
- }
+&#x20;try{
+&#x20; await Promise.all(
+&#x20;  rooms.map(t=>
+&#x20;   db.collection("rooms").doc(t).collection("messages").add({
+&#x20;    from\:role==="admin"?"admin":"team",
+&#x20;    text\:text,
+&#x20;    createdAt\:Date.now()
+&#x20;   })
+&#x20;  )
+&#x20; );
 
- $("sendBtn").disabled=true;
+&#x20; $("message").value="";
+&#x20; setStatus("메시지 전송 완료");
 
- try{
-  await Promise.all(
-   rooms.map(t=>
-    db.collection("rooms").doc(t).collection("messages").add({
-     from:role==="admin"?"admin":"team",
-     text,
-     createdAt:Date.now()
-    })
-   )
-  );
-
-  $("message").value="";
-  setStatus("메시지 전송 완료");
-
- }catch(e){
-  console.error("메시지 전송 오류:",e);
-  setStatus("전송 실패: "+(e.code||e.message));
- }finally{
-  $("sendBtn").disabled=false;
- }
+&#x20;}catch(e){
+&#x20; console.error("메시지 전송 오류:",e);
+&#x20; setStatus("전송 실패: "+(e.code||e.message));
+&#x20;}finally{
+&#x20; $("sendBtn").disabled=false;
+&#x20;}
 }
 
 $("tabTeam").onclick=()=>{
- $("tabTeam").classList.add("on");
- $("tabAdmin").classList.remove("on");
- $("teamPanel").classList.remove("hide");
- $("adminPanel").classList.add("hide");
- error("loginError","");
+&#x20;$("tabTeam").classList.add("on");
+&#x20;$("tabAdmin").classList.remove("on");
+&#x20;$("teamPanel").classList.remove("hide");
+&#x20;$("adminPanel").classList.add("hide");
+&#x20;error("loginError","");
 };
 
 $("tabAdmin").onclick=()=>{
- $("tabAdmin").classList.add("on");
- $("tabTeam").classList.remove("on");
- $("adminPanel").classList.remove("hide");
- $("teamPanel").classList.add("hide");
- error("loginError","");
+&#x20;$("tabAdmin").classList.add("on");
+&#x20;$("tabTeam").classList.remove("on");
+&#x20;$("adminPanel").classList.remove("hide");
+&#x20;$("teamPanel").classList.add("hide");
+&#x20;error("loginError","");
 };
 
 $("loginBtn").onclick=login;
@@ -536,41 +465,33 @@ $("logout").onclick=logout;
 $("sendBtn").onclick=sendMessage;
 
 $("message").addEventListener("keydown",e=>{
- if(e.key==="Enter")sendMessage();
+&#x20;if(e.key==="Enter")sendMessage();
 });
 
 $("targetTeam").onchange=watchMessages;
 
 $("applyTime").onclick=()=>{
- const m=Number($("minutes").value);
- const s=Number($("seconds").value);
+&#x20;const m=Number($("minutes").value);
+&#x20;const s=Number($("seconds").value);
 
- if(!Number.isInteger(m)||m<0||m>999||
-    !Number.isInteger(s)||s<0||s>59){
-  setStatus("분은 0~999, 초는 0~59로 입력해 주세요.");
-  return;
- }
+&#x20;if(!Number.isInteger(m)||m<0||m>999||!Number.isInteger(s)||s<0||s>59){
+&#x20; setStatus("분은 0\~999, 초는 0\~59로 입력해 주세요.");
+&#x20; return;
+&#x20;}
 
- saveGame("paused",(m*60+s)*1000);
+&#x20;saveGame("paused",(m\*60+s)\*1000);
 };
 
 $("startTimer").onclick=()=>{
- if(game.mode!=="running"){
-  saveGame("running",remaining());
- }
+&#x20;if(game.mode!=="running")saveGame("running",remaining());
 };
 
 $("pauseTimer").onclick=()=>{
- if(game.mode==="running"){
-  saveGame("paused",remaining());
- }
+&#x20;if(game.mode==="running")saveGame("paused",remaining());
 };
 
 const adjust=delta=>{
- saveGame(
-  game.mode==="running"?"running":"paused",
-  remaining()+delta
- );
+&#x20;saveGame(game.mode==="running"?"running":"paused",remaining()+delta);
 };
 
 $("minusMinute").onclick=()=>adjust(-60000);
@@ -582,22 +503,22 @@ const saved=localStorage.getItem("fourcorpses_team");
 if(saved)$("teamName").value=saved;
 
 try{
- if(!firebase.apps.length){
-  firebase.initializeApp(firebaseConfig);
- }
+&#x20;if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
 
- auth=firebase.auth();
- db=firebase.firestore();
+&#x20;auth=firebase.auth();
+&#x20;db=firebase.firestore();
 
- auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
-  .catch(e=>console.error("로그인 유지 설정 오류:",e));
+&#x20;auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+&#x20; .catch(e=>console.error("로그인 유지 설정 오류:",e));
 
 }catch(e){
- console.error("Firebase 초기화 오류:",e);
- error("loginError","Firebase 초기화 실패: "+e.message);
+&#x20;console.error("Firebase 초기화 오류:",e);
+&#x20;error("loginError","Firebase 초기화 실패: "+e.message);
 }
 
 })();
-</script>
-</body>
-</html>
+\</script>
+
+\</body>
+\</html>
+
